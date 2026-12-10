@@ -1,6 +1,6 @@
 # Glint Library
 
-`Astraive/glint-library` is the **official public theme library maintained by the Glint team**. It is the companion to the main application repository, [`Astraive/Glint`](https://github.com/Astraive/Glint).
+`Astraive/glint-library` is the **official public theme library maintained by the Glint team**. It is an independent distribution repository, not a submodule of the main application repository, [`Astraive/Glint`](https://github.com/Astraive/Glint).
 
 ## Status: foundation only
 
@@ -9,24 +9,24 @@ This repository currently contains **repository infrastructure only**: governanc
 - There are **no themes** yet.
 - There is **no `registry.json`** yet, and no registry schema has been frozen.
 - There are **no theme-validation or registry-build workflows** yet. They will be added with the catalog and quality tickets, not stubbed ahead of time.
-- Glint itself is in a planning baseline; no executable app, installer, or published `.glint` package exists.
+- The application repository has pre-release source for the CLI, daemon, and desktop manager. See the [Glint CLI reference](https://github.com/Astraive/Glint/blob/main/docs/cli/reference.md#commands) for which commands are implemented.
 
 Nothing here should be read as a shipped catalog. See [CHANGELOG.md](CHANGELOG.md) for exactly what exists.
 
 ## This library is optional
 
-The library is Glint's **default** registry source, **not a gatekeeper**. Independent distribution is first class, and no approval from this repository or from the Glint maintainers is needed to publish a theme:
+The library is the **planned default** registry source, **not a gatekeeper**. Theme authors do not need approval from this repository or the Glint maintainers to publish independently. The [community publishing design](https://github.com/Astraive/Glint/blob/main/docs/plan/05-distribution/community-theme-publishing.md#independent-publishing-is-a-first-class-feature) describes these routes:
 
-1. **A single-theme Git repository.** Put `glint.json` and the built output at the repository root; users install it by URL and ref.
-2. **Your own multi-theme registry.** Host a `registry.json` with theme subfolders and have users add it to Glint.
-3. **A portable `.glint` file.** Release it anywhere, share it peer to peer, or install it offline.
-4. **An optional submission here** for discovery and curation. See [CONTRIBUTING.md](CONTRIBUTING.md).
+1. **A single-theme Git repository.** Put `glint.json` and the built output at the repository root. Installing directly by Git URL and ref is planned.
+2. **Your own multi-theme registry.** Host a `registry.json` with theme subfolders. Adding and browsing custom registries in the CLI is planned.
+3. **A portable `.glint` file.** Publish the file on your own site or share it directly. The current CLI source implements local import without activating the theme: `glint theme import PATH`.
+4. **An optional submission here** for discovery and curation once intake opens. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 These are distribution formats of the same package, not separate runtime types. The package format never depends on this repository's internal tree.
 
 ## Planned layout
 
-Taken from the Glint plan (`docs/plan/05-distribution/registry-and-glint-library.md` in `Astraive/Glint`). It is a recommendation, not a frozen contract, and none of it exists yet:
+Taken from the Glint plan (`docs/plan/05-distribution/registry-and-glint-library.md` in `Astraive/Glint`). The catalog files and workflows below are proposed, not a frozen contract:
 
 ```text
 glint-library/
