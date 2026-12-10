@@ -23,7 +23,7 @@ The library is Glint's default registry source but never the only permitted one.
 
 ## Review policy
 
-- `main` is protected: pull requests, squash merges, linear history, resolved conversations, and required passing CI checks.
+- Changes to `main` go through pull requests. Resolve conversations and wait for required CI checks to pass before merging. Use a merge commit, not squash or rebase.
 - **Dependabot triage:** CI enforces the `type(scope): subject [TICKET-ID]` title with no bot bypass. The maintainer renames automatic dependency PRs to include `[REL-009]` before merge.
 - **Bootstrap exception:** a sole maintainer cannot approve their own PRs, so required approvals are `0` during bootstrap. PRs must still satisfy `.github/CODEOWNERS`, the PR checklist, and required CI. Approvals increase to at least 1 once additional trusted maintainers hold write access.
 - Workflow, registry-generation, and licensing changes receive explicit security review.
