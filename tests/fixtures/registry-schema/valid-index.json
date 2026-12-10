@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "registryId": "sample",
+  "name": "Synthetic test registry",
+  "packages": [
+    {
+      "id": "example.lantern",
+      "kind": "theme",
+      "name": "Synthetic Lantern",
+      "version": "1.2.3-rc.1+fixture",
+      "path": "catalog/lantern/v1",
+      "preview": "images/Lantern Preview.png",
+      "platforms": ["windows", "linux", "macos"],
+      "integrity": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ]
+}
