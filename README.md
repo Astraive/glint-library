@@ -7,7 +7,7 @@
 This repository currently contains **foundation infrastructure and layout documentation**: governance and policy files, local Git hooks, read-only check scripts, GitHub templates and workflows, and guidance for the catalog directories.
 
 - There are **no themes** yet.
-- There is **no `registry.json`** yet, and no registry schema has been frozen.
+- The [draft registry v1 schema](schemas/registry-v1.schema.json) describes discovery metadata. It is not frozen, and there is **no root `registry.json`** yet.
 - There are **no theme-validation or registry-build workflows** yet. They will be added with the catalog and quality tickets, not stubbed ahead of time.
 - The application repository has pre-release source for the CLI, daemon, and desktop manager. See the [Glint CLI reference](https://github.com/Astraive/Glint/blob/main/docs/cli/reference.md#commands) for which commands are implemented.
 
@@ -26,7 +26,7 @@ These are distribution formats of the same package, not separate runtime types. 
 
 ## Repository layout
 
-These paths are tracked today. The four catalog directories contain contributor guidance, not published catalog data.
+These paths are tracked today. The four catalog directories contain contributor guidance, and `schemas/` also contains the draft discovery schema. None contains published catalog data.
 
 | Path | What belongs here |
 | --- | --- |
@@ -37,7 +37,7 @@ These paths are tracked today. The four catalog directories contain contributor 
 | `scripts/` | Repository checks and future catalog tooling. |
 | `.github/workflows/` | Existing repository checks; catalog-specific workflows are planned. |
 
-The [Glint distribution plan](https://github.com/Astraive/Glint/blob/main/docs/plan/05-distribution/registry-and-glint-library.md#suggested-glint-library-layout) describes the intended catalog. The generated root `registry.json`, registry schema, named collections, and catalog workflows arrive in the catalog work, not in this layout. Do not add placeholder themes or a hand-written index.
+The [Glint distribution plan](https://github.com/Astraive/Glint/blob/main/docs/plan/05-distribution/registry-and-glint-library.md#suggested-glint-library-layout) describes the intended catalog. The generated root `registry.json`, named collections, and catalog workflows are still planned. Do not add placeholder themes or a hand-written index.
 
 Registry metadata is for discovery. An installed theme's own `glint.json` must validate independently, including when the theme is distributed through a different Git repository or a portable `.glint` file. This tree is not part of the theme package format.
 
@@ -59,7 +59,7 @@ python scripts/check-conventions.py --title "docs(repo): clarify policy links [L
 pwsh -NoProfile -File scripts/check-powershell.ps1
 ```
 
-Opt-in local hooks are described in [.githooks/README.md](.githooks/README.md).
+See [the schema guide](schemas/README.md#run-the-schema-tests) to run the registry schema tests. Opt-in local hooks are described in [.githooks/README.md](.githooks/README.md).
 
 ## Policies
 
