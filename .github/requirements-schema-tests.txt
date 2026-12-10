@@ -1,0 +1,2 @@
+# Test-only Draft 2020-12 validator; installed by both quality and security checks.
+jsonschema==4.26.0

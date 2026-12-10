@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:glint:schema:registry-index:v1",
+  "title": "Glint registry discovery index v1",
+  "description": "Draft discovery metadata for packages. This schema does not validate installed glint.json files, verify artifact bytes, or establish trust.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "registryId", "name", "packages"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "registryId": {
+      "description": "Identifier of the registry, not a package identifier or a path.",
+      "$ref": "#/$defs/displayText"
+    },
+    "name": { "$ref": "#/$defs/displayText" },
+    "packages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/packageEntry" }
+    }
+  },
+  "$defs": {
+    "displayText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "packageId": {
+      "description": "Two or more dot-separated lowercase package ID segments, as in the Glint v1 manifest.",
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+(?![\\s\\S])"
+    },
+    "version": {
+      "description": "The package's Semantic Versioning 2.0 release version, not a version range.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-((?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?(?![\\s\\S])"
+    },
+    "registryPath": {
+      "description": "Portable slash-separated path relative to the index root, not a URL. Empty, dot, dot-dot, and Windows device segments, URI delimiters (% and #), Unicode line and paragraph separators, and segments ending in a dot or space are not allowed.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?!/)(?!.*//)(?!.*/$)[^\\\\:*?\"<>|%#\\u0000-\\u001F\\u007F\\u2028\\u2029]+(?![\\s\\S])",
+      "not": {
+        "anyOf": [
+          { "pattern": "[. ](?:/|$)" },
+          { "pattern": "(?:^|/)(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³])(?:\\.|/|$)" }
+        ]
+      }
+    },
+    "packageEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "name", "version", "path", "preview", "platforms", "integrity"],
+      "properties": {
+        "id": { "$ref": "#/$defs/packageId" },
+        "kind": {
+          "description": "Only theme packages are defined in Glint v1.",
+          "const": "theme"
+        },
+        "name": { "$ref": "#/$defs/displayText" },
+        "version": { "$ref": "#/$defs/version" },
+        "path": {
+          "description": "Registry-relative package location.",
+          "$ref": "#/$defs/registryPath"
+        },
+        "preview": {
+          "description": "Registry-relative preview location.",
+          "$ref": "#/$defs/registryPath"
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["windows", "linux", "macos"] }
+        },
+        "integrity": {
+          "description": "CI-generated SHA-256 digest of the artifact, in lowercase hex. The schema checks only its spelling, not that it matches the bytes.",
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
