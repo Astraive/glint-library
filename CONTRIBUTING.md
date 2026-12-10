@@ -44,7 +44,7 @@ Opt-in hooks ([.githooks/README.md](.githooks/README.md)) are installed with `pw
 
 ## Commit messages and PR titles
 
-Pull requests are squash-merged, so the PR title becomes the commit subject on `main`. Subjects must match:
+Pull requests into `main` use merge commits, preserving the original commits. Do not squash or rebase. Commit subjects and PR titles must match:
 
 ```text
 type(scope): subject [TICKET-ID]
