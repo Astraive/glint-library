@@ -4,7 +4,7 @@
 
 ## Status: foundation only
 
-This repository currently contains **repository infrastructure only**: governance and policy files, local Git hooks, read-only check scripts, and GitHub templates and workflows.
+This repository currently contains **foundation infrastructure and layout documentation**: governance and policy files, local Git hooks, read-only check scripts, GitHub templates and workflows, and guidance for the catalog directories.
 
 - There are **no themes** yet.
 - There is **no `registry.json`** yet, and no registry schema has been frozen.
@@ -24,32 +24,22 @@ The library is the **planned default** registry source, **not a gatekeeper**. Th
 
 These are distribution formats of the same package, not separate runtime types. The package format never depends on this repository's internal tree.
 
-## Planned layout
+## Repository layout
 
-Taken from the Glint plan (`docs/plan/05-distribution/registry-and-glint-library.md` in `Astraive/Glint`). The catalog files and workflows below are proposed, not a frozen contract:
+These paths are tracked today. The four catalog directories contain contributor guidance, not published catalog data.
 
-```text
-glint-library/
-├── registry.json
-├── themes/
-│   ├── mono/
-│   │   ├── glint.json
-│   │   ├── dist/
-│   │   ├── assets/
-│   │   └── preview.png
-│   └── carbon/
-├── collections/
-│   ├── featured.json
-│   └── minimal.json
-├── previews/
-├── schemas/
-├── scripts/
-└── .github/workflows/
-    ├── validate-themes.yml
-    └── build-registry.yml
-```
+| Path | What belongs here |
+| --- | --- |
+| [`themes/`](themes/README.md) | Curated theme contributions and their package files. |
+| [`collections/`](collections/README.md) | Maintainer-curated groups of catalog entries. |
+| [`previews/`](previews/README.md) | Preview assets for catalog browsing. |
+| [`schemas/`](schemas/README.md) | Schemas for the library's catalog data. |
+| `scripts/` | Repository checks and future catalog tooling. |
+| `.github/workflows/` | Existing repository checks; catalog-specific workflows are planned. |
 
-If the library grows large, prebuilt `.glint` release assets or sharded registries may replace in-tree builds to avoid bloating Git history. Registry metadata is an **index**: an installed package's own `glint.json` must still validate independently, and CI is meant to generate index fields and integrity hashes from manifests rather than hand-editing them.
+The [Glint distribution plan](https://github.com/Astraive/Glint/blob/main/docs/plan/05-distribution/registry-and-glint-library.md#suggested-glint-library-layout) describes the intended catalog. The generated root `registry.json`, registry schema, named collections, and catalog workflows arrive in the catalog work, not in this layout. Do not add placeholder themes or a hand-written index.
+
+Registry metadata is for discovery. An installed theme's own `glint.json` must validate independently, including when the theme is distributed through a different Git repository or a portable `.glint` file. This tree is not part of the theme package format.
 
 ## Licensing
 
