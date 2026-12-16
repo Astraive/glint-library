@@ -64,3 +64,7 @@ See [the schema guide](schemas/README.md#run-the-schema-tests) to run the regist
 ## Policies
 
 - [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), [SUPPORT.md](SUPPORT.md), [VERSIONING.md](VERSIONING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+## Documentation index
+
+- [Repository documentation](Docs/README.md)
