@@ -67,4 +67,4 @@ See [the schema guide](schemas/README.md#run-the-schema-tests) to run the regist
 
 ## Documentation index
 
-- [Repository documentation](Docs/README.md)
+- [Repository documentation](docs/README.md)
