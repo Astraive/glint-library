@@ -1,0 +1,14 @@
+# Library milestones and exit criteria
+
+Use the [four native library milestones](https://github.com/Astraive/glint-library/milestones). Their canonical entry and exit definitions are in the [shared milestone registry](https://github.com/Astraive/Glint/blob/main/.github/project-management/milestones.json). Build plans from the gate criteria below, not from issue count or an inferred due date.
+
+| Phase and gate | Entry condition | Exit evidence | Planning target |
+| --- | --- | --- | --- |
+| [L0 — Library Foundation](https://github.com/Astraive/glint-library/milestone/1); [LQA-L0](https://github.com/Astraive/glint-library/issues/14) | Public repository exists and review/governance ownership is agreed. | Rights policy with ownership, catalog layout, contribution and review rules, and documentation of optional distribution. | `library-foundation` |
+| [L1 — Registry Schema & CI](https://github.com/Astraive/glint-library/milestone/2); [LQA-L1](https://github.com/Astraive/glint-library/issues/33) | L0 accepted; index schema, validator, and catalog workflows ready for the gate review. | Invalid fixtures fail CI, clean builds generate the same index bytes twice, and license lint works without production credentials. | `library-alpha` |
+| [L2 — Official Starter Themes](https://github.com/Astraive/glint-library/milestone/3); [LQA-L2](https://github.com/Astraive/glint-library/issues/39) | L1 accepted, package contract suitable for the declared scope, and original themes/previews ready for review. | At least two original, licensed themes with reproducible artifacts, real previews, accessibility checks, and provenance records for each distributed asset. | `library-alpha` |
+| [L3 — Public Catalog Launch](https://github.com/Astraive/glint-library/milestone/4); [LQA-L3](https://github.com/Astraive/glint-library/issues/41) | L2 accepted and the app’s default registry integration verified enough for the end-to-end gate. | Browse and install through the intended default source, test offline/library-unavailable behavior, and show intake and takedown operations are live. | `library-1.0.0` |
+
+Milestone order expresses entry dependencies; maintainers may work in parallel where prerequisites are independently met. Do not move or close a milestone just because some tickets merged. Link a dated [gate decision](../delivery/acceptance-gates.md), require completion of its exit criteria, and report separately any supported scope or approved limitations.
+
+Target names are planning fields. A milestone, tag, registry schema version, library snapshot and theme SemVer are not the same thing. Follow [versioning](../../../../VERSIONING.md) for each actual artifact stream. Keep unscheduled milestones undated, preserve existing identities, and do not create or move a Git tag to express planning progress.
