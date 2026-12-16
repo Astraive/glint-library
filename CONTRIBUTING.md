@@ -1,5 +1,7 @@
 # Contributing to Glint Library
 
+Before adding or renaming files or identifiers, read the [naming conventions](docs/standards/naming-conventions.md).
+
 Thank you for contributing to `Astraive/glint-library`. Read [README.md](README.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. Application, SDK, package-format, and runtime changes belong in [`Astraive/Glint`](https://github.com/Astraive/Glint).
 
 ## Repository stage and scope
